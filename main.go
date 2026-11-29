@@ -60,7 +60,7 @@ func main() {
 	}
 
 	rdb := redis.NewClient(&redis.Options{
-		Addr:     getEnv("REDIS_ADDR", "localhost:6379"),
+		Addr:     fmt.Sprintf("%s:%s", os.Getenv("REDIS_HOST"), getEnv("REDIS_PORT", "6379")),
 		Password: os.Getenv("REDIS_PASSWORD"),
 		DB:       redisDB,
 	})
